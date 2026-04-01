@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reset and base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  @apply bg-surface text-text-primary font-sans;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* Scrollbars — styled for dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-surface-raised;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-surface-border rounded;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-text-muted;
+}
+
+/* Resize handle styling for react-resizable-panels */
+[data-panel-group-direction='horizontal'] > [data-panel-resize-handle-id] {
+  width: 4px;
+  @apply bg-surface-border hover:bg-accent transition-colors cursor-col-resize;
+}
+[data-panel-group-direction='vertical'] > [data-panel-resize-handle-id] {
+  height: 4px;
+  @apply bg-surface-border hover:bg-accent transition-colors cursor-row-resize;
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid theme('colors.accent.DEFAULT');
+  outline-offset: 2px;
+}
+
+/* Text selection */
+::selection {
+  background: theme('colors.accent.muted');
+  color: theme('colors.text.primary');
+}
